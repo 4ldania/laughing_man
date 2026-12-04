@@ -33,9 +33,13 @@ Array.from(box.children).forEach(
         setInterval(()=>{
         if(x<=0 || x >= 450){
             dx *=-1;
+            element.style.borderColor = getColor();
+            element.style.backgroundColor = getColor();
         }
         if(y<=0 || y>= 350){
             dy*=-1;
+            element.style.borderColor = getColor();
+            element.style.backgroundColor = getColor();
         }
         x = x+dx;
         y= y+dy;
@@ -44,3 +48,9 @@ Array.from(box.children).forEach(
         },TIMER_SPEED);
     }
 );
+    function getColor(){
+        let colors = ["pink", "purple", "red", "blue", "violet", "green"];
+        let index = parseInt(Math.random()*colors.length);
+
+    return colors[index];
+    }
