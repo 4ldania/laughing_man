@@ -21,7 +21,13 @@ for (let i=0;i<SQUARE_COUNT; i++){
     square.style.left = "225px";
     square.style.top= "175px";
     box.appendChild(square);
-
+    //
+    square.addEventListener("mouseover", () => {
+        square.src = "orochimaru.jpg";
+    });
+    square.addEventListener("mouseout", () => {
+        square.src = "laughing_man.jpg";
+    });
 }
 
 Array.from(box.children).forEach(
@@ -49,7 +55,7 @@ Array.from(box.children).forEach(
     }
 );
     function getColor(){
-        let colors = ["pink", "purple", "red", "blue", "violet", "green"];
+        let colors = ["pink", "hotpink", "purple", "red", "blue", "violet", "green"];
         let index = parseInt(Math.random()*colors.length);
 
     return colors[index];
